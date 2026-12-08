@@ -1,171 +1,161 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Briefcase, Calendar, ShieldEllipsis } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ArrowUpRight } from "lucide-react"
+import { useTranslations } from "next-intl"
 
-const Experience = () => {
-  const t = useTranslations("Experience");
+import { CareerRail } from "@/components/career-rail"
+import { RevealGroup } from "@/components/reveal"
+import { SectionHeader } from "@/components/section-header"
 
-  const experiences = [
+export default function Experience() {
+  const t = useTranslations("Experience")
+
+  const roles = [
     {
-      position: t("itp.position"),
-      company: t("itp.company"),
-      date: ["JUL 2025 - DEC 2025"],
-      description: t("itp.description"),
-      skills: [
-        "Next.js",
-        "Tailwind CSS",
-        "REST API",
-        "JavaScript",
-        "Vercel",
-        "Flutter",
-        "React Native",
-        "TypeScript",
-        "Superbase",
-        "Redux",
-        "AI Integrations",
-        "Expo",
-        "Bootstrap",
-        "Material UI",
-        "Figma",
-        "Git",
-        "GitHub",
-      ],
+      key: "dg",
+      date: t("roles.dg.date"),
+      role: t("roles.dg.position"),
+      company: t("roles.dg.company"),
+      type: t("roles.dg.type"),
+      current: true,
+      bullets: t.raw("roles.dg.bullets") as string[],
+      stack: ["Next.js", "TypeScript", "Supabase", "Clerk", "PostgreSQL", "Docker"],
     },
     {
-      position: "Military",
-      company: "",
-      date: [""],
-      description: "",
-      skills: [],
+      key: "itp",
+      date: t("roles.itp.date"),
+      role: t("roles.itp.position"),
+      company: t("roles.itp.company"),
+      type: t("roles.itp.type"),
+      current: false,
+      bullets: t.raw("roles.itp.bullets") as string[],
+      stack: ["React", "Next.js", "Supabase", "Redux"],
     },
     {
-      position: t("wesam.position"),
-      company: t("wesam.company"),
-      date: ["APR 2023 - OCT 2023"],
-      description: t("wesam.description"),
-      skills: ["Next.js", "Tailwind CSS", "REST API", "JavaScript", "Vercel"],
+      key: "wesam",
+      date: t("roles.wesam.date"),
+      role: t("roles.wesam.position"),
+      company: t("roles.wesam.company"),
+      type: t("roles.wesam.type"),
+      current: false,
+      bullets: t.raw("roles.wesam.bullets") as string[],
+      stack: ["Next.js", "REST APIs", "Performance", "SEO"],
     },
     {
-      position: t("orizon.position"),
-      company: t("orizon.company"),
-      date: [
-        "JUN 2022 - OCT 2023 (Freelance REMOTE)",
-        "JUN 2021 - JUN 2022 (Full time REMOTE)",
-      ],
-      description: t("orizon.description"),
-      skills: [
-        "HTML",
-        "JavaScript",
-        "React",
-        "Next.js",
-        "CSS3",
-        "REST API",
-        "Bootstrap",
-        "Tailwind CSS",
-        "Vercel",
-      ],
+      key: "orizon",
+      date: t("roles.orizon.date"),
+      role: t("roles.orizon.position"),
+      company: t("roles.orizon.company"),
+      type: t("roles.orizon.type"),
+      current: false,
+      bullets: t.raw("roles.orizon.bullets") as string[],
+      stack: ["HTML", "SCSS", "JavaScript", "Figma", "Lighthouse"],
     },
-  ];
+  ]
+
+  const education = [
+    { key: "iti", title: t("education.iti.title"), meta: t("education.iti.meta") },
+    { key: "ba", title: t("education.ba.title"), meta: t("education.ba.meta") },
+  ]
 
   return (
-    <section id="experience" className="section-padding">
-      <div className="container">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gradient">
-          {t("title")}
-        </h2>
+    <section id="career" className="scroll-mt-20 py-20 md:py-28">
+      <RevealGroup className="container">
+        <SectionHeader
+          title={t("title")}
+          intro={t("intro")}
+          action={
+            <a
+              href="https://github.com/mahmoud-abu-attiya"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline text-sm font-medium text-primary"
+            >
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          }
+        />
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-primary"></div>
+        <ol className="relative mt-12 md:ps-8">
+          <CareerRail />
+          {roles.map((role, index) => (
+            <li
+              key={role.key}
+              data-reveal
+              className="grid gap-4 border-t border-border py-8 md:grid-cols-[190px_1fr] md:gap-10 md:py-10"
+            >
+              <div>
+                <p className="font-mono text-[12px] leading-5 text-muted-foreground">
+                  <span className="text-primary">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="mx-2 text-border">/</span>
+                  {role.date}
+                </p>
+                <p className="mt-2 flex items-center gap-2 text-[12px] text-muted-foreground">
+                  {role.current ? (
+                    <span
+                      className="size-1.5 bg-live motion-safe:animate-pulse-dot"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  {role.type}
+                </p>
+              </div>
 
-          <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <div
-                key={index}
-                className={`
-                  relative flex flex-col md:flex-row 
-                  ${index % 2 === 0 ? "md:flex-row-reverse" : "md:flex-row"}
-                  items-stretch md:items-center
-                `}
-              >
-                {/* Timeline dot */}
-                <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary"></div>
-
-                {/* Content */}
-                <div className="w-full md:w-1/2 px-0 md:px-6 mb-6 md:mb-0">
-                  <Card>
-                    {exp.position !== "Military" ? (
-                      <>
-                        <CardHeader className="pb-2">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Briefcase className="h-4 w-4 text-primary" />
-                            <h3 className="text-xl font-bold">
-                              {exp.position}
-                            </h3>
-                          </div>
-                          <div className="flex items-center gap-2 text-muted-foreground">
-                            <span className="whitespace-pre-line">{exp.company}</span>
-                          </div>
-                          {exp.date.map((date, i) => (
-                            <div
-                              key={i}
-                              className="flex items-center gap-2 text-sm text-muted-foreground"
-                            >
-                              <Calendar className="h-3 w-3" />
-                              <span className="block">{date}</span>
-                            </div>
-                          ))}
-                        </CardHeader>
-                        <CardContent>
-                          <p className="mb-4">{exp.description}</p>
-                          <div className="flex flex-wrap gap-2">
-                            {exp.skills.map((skill, skillIndex) => (
-                              <Badge key={skillIndex} variant="outline">
-                                {skill}
-                              </Badge>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </>
-                    ) : (
-                      <Card className="flex">
-                        <CardHeader className="">
-                          <div className="flex items-center gap-2 mb-1">
-                            <ShieldEllipsis className="h-4 w-4 text-primary" />
-                            <h3 className="text-xl font-bold">
-                              {t("military.title")}
-                            </h3>
-                          </div>
-                          <div className="flex gap-5 flex-wrap">
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                              <Calendar className="h-3 w-3" />
-                              <span className="block">
-                                {t("military.started")}: OCT 2023
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                              <Calendar className="h-3 w-3" />
-                              <span className="block">
-                                {t("military.completed")}: DEC 2024
-                              </span>
-                            </div>
-                          </div>
-                        </CardHeader>
-                      </Card>
-                    )}
-                  </Card>
+              <div>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="text-xl font-bold tracking-[-0.01em] sm:text-2xl">{role.role}</h3>
+                  <p className="text-sm font-medium text-primary">{role.company}</p>
                 </div>
 
-                {/* Empty space for the other side */}
-                <div className="hidden md:block w-1/2"></div>
+                <ul className="mt-4 space-y-2">
+                  {role.bullets.map((bullet, bulletIndex) => (
+                    <li
+                      key={bulletIndex}
+                      className="flex gap-3 text-[15px] leading-7 text-muted-foreground"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-[13px] h-px w-3 shrink-0 bg-foreground/25"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-4 font-mono text-[11px] leading-5 text-muted-foreground/80">
+                  {role.stack.join(" · ")}
+                </p>
+              </div>
+            </li>
+          ))}
+
+          <li
+            data-reveal
+            className="grid gap-4 border-t border-border py-6 md:grid-cols-[190px_1fr] md:gap-10"
+          >
+            <p className="font-mono text-[12px] text-muted-foreground">{t("military.date")}</p>
+            <p className="text-[15px] text-muted-foreground">
+              <span className="font-semibold text-foreground">{t("military.title")}</span>
+              <span className="mx-2 text-border">/</span>
+              {t("military.status")}
+            </p>
+          </li>
+        </ol>
+
+        <div
+          data-reveal
+          className="mt-14 grid gap-6 border-t border-border pt-6 md:grid-cols-[190px_1fr] md:gap-10"
+        >
+          <h3 className="label text-muted-foreground">{t("education.title")}</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {education.map((item) => (
+              <div key={item.key}>
+                <p className="font-semibold">{item.title}</p>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.meta}</p>
               </div>
             ))}
           </div>
         </div>
-      </div>
+      </RevealGroup>
     </section>
-  );
-};
-
-export default Experience;
+  )
+}

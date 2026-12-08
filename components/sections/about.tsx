@@ -1,73 +1,66 @@
-"use client"
-
-import { Card, CardContent } from "@/components/ui/card"
-import { User, Briefcase, Code, Mail, Instagram } from "lucide-react"
-import Image from "next/image"
-import AboutImage from "../../public/about.jpeg"
-import { Link } from "@/i18n/routing"
 import { useTranslations } from "next-intl"
 
-const About = () => {
-  const t = useTranslations("About")
+import { RevealGroup } from "@/components/reveal"
+import { SectionHeader } from "@/components/section-header"
 
-  const stats = [
-    {
-      icon: <User className="h-5 w-5 text-primary" />,
-      label: "Experience",
-      value: "2+ Years",
-    },
-    {
-      icon: <Briefcase className="h-5 w-5 text-primary" />,
-      label: "Projects",
-      value: "20+",
-    },
-    {
-      icon: <Code className="h-5 w-5 text-primary" />,
-      label: "Technologies",
-      value: "15+",
-    },
+export default function About() {
+  const t = useTranslations("About")
+  const highlights = t.raw("highlights") as string[]
+
+  const facts = [
+    { label: t("facts.based"), value: t("facts.basedValue") },
+    { label: t("facts.experience"), value: t("facts.experienceValue") },
+    { label: t("facts.focus"), value: t("facts.focusValue") },
+    { label: t("facts.languages"), value: t("facts.languagesValue") },
+    { label: t("facts.status"), value: t("facts.statusValue") },
   ]
 
   return (
-    <section id="about" className="section-padding">
-      <div className="container">
-        <div className="grid md:grid-cols-6 gap-8 items-center">
-          <div className="img col-span-2 hidden md:block relative h-full">
-            <div className="relative rounded-xl h-full">
-              <Image
-                src={AboutImage}
-                alt={t("image_alt")}
-                className="object-cover h-full rounded-md"
-              />
-            </div>
+    <section id="about" className="scroll-mt-20 py-20 md:py-28">
+      <RevealGroup className="container">
+        <SectionHeader title={t("title")} intro={t("intro")} />
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <dl className="border-t border-border">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  data-reveal
+                  className="grid grid-cols-[110px_1fr] items-baseline gap-4 border-b border-border py-3"
+                >
+                  <dt className="label text-muted-foreground">{fact.label}</dt>
+                  <dd className="text-sm font-medium leading-5">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <div className="col-span-4">
-            <div className="">
-              <h2 className="text-3xl md:text-4xl font-bold text-gradient">
-                {t("title")}
-              </h2>
-              <p className="text-lg leading-6 my-2">
-                {t.rich("intro", {
-                  span: (chunks) => <span className="text-primary font-bold">{chunks}</span>
-                })}
-              </p>
-
-              <p className="text-lg leading-6 my-2">{t("motivation")}</p>
-
-              <p className="text-lg leading-6 text-muted-foreground my-2">{t("highlights_title")}</p>
-
-              {(t.raw("highlights") as string[]).map((highlight, index) => (
-                <p key={index} className="text-lg leading-6 text-muted-foreground my-2">
-                  {highlight}
-                </p>
-              ))}
+          <div className="lg:col-span-7 lg:col-start-6">
+            <p data-reveal className="text-pretty text-xl leading-9 sm:text-2xl sm:leading-10">
+              {t("lead")}
+            </p>
+            <div className="mt-6 space-y-5 text-[15px] leading-7 text-muted-foreground sm:text-base sm:leading-8">
+              <p data-reveal>{t("motivation")}</p>
             </div>
+
+            <h3 data-reveal className="label mt-10 text-muted-foreground">
+              {t("highlightsTitle")}
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {highlights.map((highlight, index) => (
+                <li key={index} data-reveal className="flex gap-3 text-[15px] leading-7">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[11px] size-1.5 shrink-0 bg-primary"
+                  />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </div>
+      </RevealGroup>
     </section>
   )
 }
-
-export default About

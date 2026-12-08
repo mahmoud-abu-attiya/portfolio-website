@@ -1,85 +1,106 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Code2, Layers, Database, PenTool, GitBranch, Terminal, Globe, Cpu, Palette, LayoutGrid } from "lucide-react"
+import {
+  Code2,
+  Database,
+  Gauge,
+  Layers,
+  Palette,
+  Sparkles,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react"
 import { useTranslations } from "next-intl"
 
-const Skills = () => {
+import { RevealGroup } from "@/components/reveal"
+import { SectionHeader } from "@/components/section-header"
+
+type Group = {
+  key: "frontend" | "frameworks" | "styling" | "backend" | "ai" | "tools" | "practice"
+  icon: LucideIcon
+  skills: string[]
+}
+
+const groups: Group[] = [
+  {
+    key: "frontend",
+    icon: Code2,
+    skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript"],
+  },
+  {
+    key: "frameworks",
+    icon: Layers,
+    skills: ["React", "Next.js", "Angular", "Redux", "Zustand"],
+  },
+  {
+    key: "styling",
+    icon: Palette,
+    skills: ["Tailwind CSS", "Bootstrap", "SASS / SCSS", "shadcn/ui", "Material UI"],
+  },
+  {
+    key: "backend",
+    icon: Database,
+    skills: ["Supabase", "PostgreSQL", "REST APIs", "Clerk"],
+  },
+  {
+    key: "ai",
+    icon: Sparkles,
+    skills: ["LLM integration", "Prompt engineering", "AI data extraction"],
+  },
+  {
+    key: "tools",
+    icon: Wrench,
+    skills: ["Git", "GitHub Actions", "Docker", "Webpack", "Vite", "Figma"],
+  },
+  {
+    key: "practice",
+    icon: Gauge,
+    skills: ["Performance", "SEO", "Responsive design", "Accessibility", "Agile"],
+  },
+]
+
+export default function Skills() {
   const t = useTranslations("Skills")
 
-  const skillCategories = [
-    {
-      title: t("categories.frontend"),
-      icon: <Code2 className="h-6 w-6" />,
-      skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Redux"],
-    },
-    {
-      title: t("categories.ui_frameworks"),
-      icon: <Layers className="h-6 w-6" />,
-      skills: ["Material UI", "Tailwind CSS", "Bootstrap", "Shadcn UI"],
-    },
-    {
-      title: t("categories.tools"),
-      icon: <PenTool className="h-6 w-6" />,
-      skills: ["VS Code", "Webpack", "Vite"],
-    },
-    {
-      title: t("categories.version_control"),
-      icon: <GitBranch className="h-6 w-6" />,
-      skills: ["Git", "GitHub"],
-    },
-    {
-      title: t("categories.i18n"),
-      icon: <Globe className="h-6 w-6" />,
-      skills: ["i18next", "next-intl", "next-translate", "RTL Support"],
-    },
-    {
-      title: t("categories.performance"),
-      icon: <Cpu className="h-6 w-6" />,
-      skills: ["Lighthouse", "Web Vitals", "Code Splitting", "Lazy Loading"],
-    },
-    {
-      title: t("categories.design"),
-      icon: <Palette className="h-6 w-6" />,
-      skills: [t("items.responsive"), t("items.mobile_first"), t("items.ui_ux"), t("items.accessibility")],
-    },
-    {
-      title: t("categories.architecture"),
-      icon: <LayoutGrid className="h-6 w-6" />,
-      skills: [t("items.component_design"), t("items.state_management"), t("items.clean_code"), t("items.design_patterns")],
-    },
-  ]
-
   return (
-    <section id="skills" className="section-padding bg-muted">
-      <div className="container">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          {t("title")}
-        </h2>
+    <section id="skills" className="scroll-mt-20 border-t border-border bg-muted/45 py-20 md:py-28">
+      <RevealGroup className="container">
+        <SectionHeader title={t("title")} intro={t("intro")} />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => (
-            <Card
-              key={index}
-              className="overflow-hidden border-primary transition-all mesh-2 rounded-xl"
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center gap-3 mb-4 text-white">
-                  {category.icon}
-                  <h3 className="text-xl font-bold">{category.title}</h3>
+        <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group) => {
+            const Icon = group.icon
+
+            return (
+              <div key={group.key} className="border-t border-foreground/15 pt-4">
+                <div data-reveal className="flex items-center gap-2.5">
+                  <Icon
+                    data-reveal-icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-primary"
+                  />
+                  <h3 className="text-lg font-bold tracking-[-0.01em]">
+                    {t(`groups.${group.key}`)}
+                  </h3>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <span key={skillIndex} className="px-3 py-1 bg-white rounded-full text-sm font-medium text-primary">
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      data-reveal
+                      className="rounded-[2px] border border-border bg-background px-2.5 py-1.5 text-[13px] font-medium leading-none text-foreground/90 transition-colors hover:border-primary hover:text-primary"
+                    >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </ul>
+              </div>
+            )
+          })}
         </div>
-      </div>
+
+        <p data-reveal className="mt-10 max-w-3xl border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
+          {t("note")}
+        </p>
+      </RevealGroup>
     </section>
   )
 }
-
-export default Skills

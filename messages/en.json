@@ -1,143 +1,239 @@
 {
   "Header": {
+    "home": "Home",
+    "role": "Frontend engineer",
     "about": "About",
+    "work": "Work",
     "skills": "Skills",
-    "experience": "Career",
-    "projects": "Projects",
-    "contact": "Contact"
+    "career": "Career",
+    "contact": "Contact",
+    "cairo": "Cairo",
+    "available": "Currently at DG Menus",
+    "theme": "Theme",
+    "themeToLight": "Switch to light mode",
+    "themeToDark": "Switch to dark mode",
+    "language": "Language",
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "Hero": {
-    "role": "frontend developer",
-    "title": "Crafting seamless digital experiences with passion and precision. Bridging the gap between code and creativity.",
-    "subtitle": "Mahmoud Abu-Attiya a passionate Frontend Developer with experience in building responsive and interactive web applications.",
-    "contact": "Contact",
-    "projects": "Projects"
+    "nameFirst": "Mahmoud",
+    "nameLast": "Abu-Attiya",
+    "lead": "I build fast, bilingual web products end to end: the interface, the data and the details in between. Currently shipping a multi-tenant SaaS at DG Menus.",
+    "ctaWork": "See the work",
+    "ctaContact": "Start a conversation",
+    "nowLabel": "Now",
+    "nowValue": "Software Engineer at DG Menus",
+    "basedLabel": "Based in",
+    "basedValue": "Giza, Egypt · remote",
+    "onAir": "On air",
+    "cairo": "Cairo",
+    "station": "Station",
+    "stationValue": "DG Menus / SaaS platform",
+    "since": "2026 — now",
+    "portraitAlt": "Mahmoud Abu-Attiya, frontend engineer, smiling with his arms crossed",
+    "stack": "Stack",
+    "scroll": "Scroll"
   },
-  "Footer": {
-    "role": "Frontend Developer",
-    "rights": "All rights reserved."
-  },
-  "Experience": {
-    "title": "Career Timeline",
-    "description": "Here is a summary of my professional journey.",
-    "military": {
-      "title": "Military Service",
-      "started": "Started at",
-      "completed": "Completed at"
-    },
-    "itp": {
-      "position": "Intensive Training Program (ITP)",
-      "company": "Information Technology Institute (ITI). Damanhor Branch. \n Front-End & Mobile Cross-Platform development track.",
-      "description": "Led the development of Planora (Graduation Project), a web platform that helps users discover, manage, and book events. Built key features including ticketing, QR code generation, and an AI-powered chat experience using React, while coordinating the team and ensuring high-quality delivery."
-    },
-    "wesam": {
-      "position": "Frontend Developer",
-      "company": "Wesam Elagah (Full time REMOTE)",
-      "description": "Refactored legacy frontend codebases using Next.js, reducing technical debt and improving maintainability. Integrated RESTful APIs and collaborated closely with backend engineers to ensure accurate data flow and error handling. Enhanced UX and scalability by implementing responsive layouts, Performance, and SEO-friendly routing."
-    },
-    "orizon": {
-      "position": "Frontend Developer",
-      "company": "Orizon PR & Marketing",
-      "description": "Translated Figma and PSD designs into fully responsive, cross-browser-compatible web pages using HTML, SCSS, and JS. Delivered 10+ client-facing websites on time by maintaining agile communication with designers and backend teams."
+  "About": {
+    "title": "About",
+    "intro": "Frontend engineer, three years in, obsessed with interfaces that feel effortless in both Arabic and English.",
+    "lead": "I'm Mahmoud, Mida for short. I turn complex product ideas into interfaces people can use without thinking about them.",
+    "motivation": "I care about clean architecture as much as the last pixel: code another engineer can pick up, and screens that hold up when data gets messy. Most of my work sits in Next.js, TypeScript and Supabase, with a soft spot for RTL, performance and SEO.",
+    "highlightsTitle": "What I bring",
+    "highlights": [
+      "Built a multi-tenant SaaS end to end, from the database and Clerk auth to AI product-data extraction and CI/CD.",
+      "Cut technical debt by around 40% and load time by 35% on a legacy Next.js codebase.",
+      "Built bilingual EN/AR interfaces with real RTL support, not a mirrored layout."
+    ],
+    "facts": {
+      "based": "Based",
+      "basedValue": "Giza, Egypt",
+      "experience": "Experience",
+      "experienceValue": "3+ years",
+      "focus": "Focus",
+      "focusValue": "Frontend & SaaS",
+      "languages": "Languages",
+      "languagesValue": "Arabic (native) · English (B1–B2) · Spanish (basic)",
+      "status": "Status",
+      "statusValue": "Software Engineer at DG Menus"
     }
   },
   "Skills": {
     "title": "Skills",
-    "categories": {
+    "intro": "The tools I reach for, and the practice behind them.",
+    "note": "Also comfortable with Angular, Docker, GitHub Actions and design handoff in Figma. I learn whatever the product needs.",
+    "groups": {
       "frontend": "Frontend",
-      "ui_frameworks": "UI Frameworks",
-      "tools": "Tools",
-      "version_control": "Version Control",
-      "i18n": "Internationalization",
-      "performance": "Performance",
-      "design": "Design",
-      "architecture": "Architecture"
-    },
-    "items": {
-      "responsive": "Responsive Design",
-      "mobile_first": "Mobile First",
-      "ui_ux": "UI/UX Principles",
-      "accessibility": "Accessibility",
-      "component_design": "Component Design",
-      "state_management": "State Management",
-      "clean_code": "Clean Code",
-      "design_patterns": "Design Patterns"
+      "frameworks": "Frameworks",
+      "styling": "Styling",
+      "backend": "Backend & data",
+      "ai": "AI & automation",
+      "tools": "Tooling",
+      "practice": "Practice"
     }
   },
-  "Projects": {
-    "title": "Projects",
-    "live_demo": "Live Demo",
-    "source_code": "Source Code",
-    "private_code": "The source code is private",
-    "more_projects": "More Projects on Github",
-    "items": {
-      "dg_menu": {
-        "title": "DG Menu",
-        "description": "A sleek platform that lets restaurants create customizable digital menus, generate QR codes, and manage items with ease—all in one place."
+  "Experience": {
+    "title": "Career",
+    "intro": "A short log: what I built, where, and what changed because of it.",
+    "roles": {
+      "dg": {
+        "date": "Jan 2026 — Present",
+        "position": "Software Engineer",
+        "company": "DG Menus",
+        "type": "Remote · Part-time",
+        "bullets": [
+          "Independently built a multi-tenant SaaS platform with Next.js, TypeScript and Supabase.",
+          "Shipped AI features that extract product data from images and PDFs.",
+          "Designed the database and built authentication and subscription flows with Clerk and PostgreSQL.",
+          "Owned deployment and CI/CD with Docker, GitHub Actions and a VPS, plus SEO and performance."
+        ]
       },
-      "stalker_rat": {
-        "title": "Stalker Rat",
-        "description": "An anonymous feedback platform that helps you discover your strengths and weaknesses through confidential messages from friends, family, and coworkers"
+      "itp": {
+        "date": "Jul 2025 — Dec 2025",
+        "position": "Intensive Training Program (ITP)",
+        "company": "ITI Damanhour",
+        "type": "Front-End & Mobile track",
+        "bullets": [
+          "Led Planora, the graduation project: an events platform with ticketing, QR codes and an AI chat.",
+          "Coordinated the team and owned delivery quality from concept to demo."
+        ]
       },
-      "lama": {
-        "title": "Lama E-Commerce",
-        "description": "Lama is a modern e-commerce platform offering seasonal sales and stylish fashion products for men and women."
+      "wesam": {
+        "date": "Apr 2023 — Oct 2023",
+        "position": "Frontend Developer",
+        "company": "Wesam Elnagah",
+        "type": "Remote · Full-time",
+        "bullets": [
+          "Refactored legacy frontends to Next.js, removing around 40% of technical debt.",
+          "Cut load time by 35% with code splitting, lazy loading and asset optimisation.",
+          "Built reusable component libraries that sped up new features by around 25%.",
+          "Integrated REST APIs with backend engineers, including full error handling."
+        ]
       },
-      "brainwave": {
-        "title": "Brainwave - AI Platform",
-        "description": "An AI-powered chat app that boosts productivity and creativity through smart automation, seamless integrations, and intuitive user interaction."
+      "orizon": {
+        "date": "Jun 2021 — Apr 2023",
+        "position": "Frontend Developer",
+        "company": "Orizon PR & Marketing",
+        "type": "Remote · Freelance",
+        "bullets": [
+          "Turned 15+ Figma and PSD designs into responsive, cross-browser pages.",
+          "Delivered 10+ client websites on schedule.",
+          "Held an average Lighthouse score above 90 across delivered projects.",
+          "Halved cross-browser defects with tighter testing."
+        ]
+      }
+    },
+    "military": {
+      "date": "Dec 2024",
+      "title": "Military service",
+      "status": "Completed"
+    },
+    "education": {
+      "title": "Education",
+      "iti": {
+        "title": "Intensive Training Program (ITP)",
+        "meta": "Information Technology Institute · Front-End & Mobile Cross-Platform · 2025"
       },
-      "arab_center": {
-        "title": "Arab center",
-        "description": "A bilingual website for the Arab Center showcasing training programs, events, and resources to enhance educational leadership across the Gulf States."
-      },
-      "nees": {
-        "title": "Nees Dashboard",
-        "description": "An interactive admin dashboard providing real-time analytics, project tracking, and team performance insights for business management."
+      "ba": {
+        "title": "BA, Press & Media",
+        "meta": "Kafrelsheikh University · 2019 — 2023"
       }
     }
   },
+  "Projects": {
+    "title": "Selected work",
+    "intro": "Six shipped products, plus a few more. Each one taught me something the next one benefited from.",
+    "allRepos": "All repositories",
+    "featuredBadge": "Featured",
+    "featuredMeta": "SaaS platform · 2026",
+    "live": "Live site",
+    "code": "Source",
+    "private": "Private source",
+    "alsoTitle": "Also shipped",
+    "alsoIntro": "Earlier and side projects",
+    "items": {
+      "dg": {
+        "description": "A multi-tenant SaaS that lets restaurants and cafés build digital menus, generate QR codes and read behaviour analytics. AI pulls product data straight from images and PDFs, while Clerk and Supabase handle auth and billing."
+      },
+      "stalker": {
+        "description": "An anonymous feedback platform for honest messages from friends, family and coworkers."
+      },
+      "lama": {
+        "description": "A bilingual e-commerce storefront for seasonal fashion, built on a WIX catalogue with Zustand state."
+      },
+      "center": {
+        "description": "A bilingual site for the Arab Center: training programmes, events and resources across the Gulf."
+      },
+      "nees": {
+        "description": "An admin dashboard with live analytics, project tracking and team performance."
+      }
+    },
+    "more": {
+      "planora": "Events platform with ticketing, QR codes and an AI chat. Led the team for the ITI graduation project.",
+      "lumio": "Arabic-first student rewards platform: QR discounts, a points system and a GPA calculator.",
+      "steaktown": "Marketing site for a Doha restaurant, built on vanilla JS and pure CSS with SEO at the centre.",
+      "brainwave": "An AI chat interface built to test streaming responses and a calmer conversation UI."
+    }
+  },
   "Contact": {
-    "title": "Contact",
+    "title": "Let's talk",
+    "intro": "Hiring, a product that needs building, or a question about a detail on this page. Email is the fastest route; the form works too.",
+    "available": "Currently at DG Menus",
     "info": {
       "email": "Email",
       "phone": "Phone",
       "location": "Location",
-      "social": "Social Media"
+      "locationValue": "Giza, Egypt"
     },
     "form": {
+      "title": "Send a message",
+      "note": "All fields required",
       "name": "Name",
       "email": "Email",
       "message": "Message",
-      "placeholder_name": "John Doe",
-      "placeholder_email": "example@email.com",
-      "placeholder_message": "Let's get in touch!",
-      "submit": "Send",
-      "loading": "Loading..."
+      "placeholderName": "Your name",
+      "placeholderEmail": "you@company.com",
+      "placeholderMessage": "What are you building?",
+      "submit": "Send message",
+      "sending": "Sending…"
     },
     "validation": {
-      "name_required": "Name is required",
-      "email_required": "Email is required",
-      "email_invalid": "Email is invalid",
-      "message_required": "Message is required"
+      "nameRequired": "Please add your name.",
+      "emailRequired": "Please add an email address.",
+      "emailInvalid": "That email address looks incomplete.",
+      "messageRequired": "Please write a short message."
     },
     "toast": {
-      "success_title": "Message sent successfully!",
-      "validation_failed": "Form validation failed",
-      "error_sending": "Error sending message. Please try again."
+      "validationTitle": "Check the highlighted fields",
+      "validationBody": "A name, a valid email and a message are required.",
+      "successTitle": "Message sent",
+      "successBody": "Thanks for reaching out. I'll reply by email.",
+      "errorTitle": "Message not sent",
+      "errorBody": "Something broke on the way. Email me directly and I'll pick it up."
     }
   },
-  "About": {
-    "title": "About Me",
-    "intro": "My Name is Mahmoud Abu-Attiya but you can call me <span>Mida</span>. I'm a frontend developer who loves making intuitive and beautiful interfaces out of most complex problems. My specialization is in developing responsive, fast, and accessible web apps with Next.js, React, TypeScript, and Tailwind CSS.",
-    "motivation": "What motivates me is writing clean code that works but also feels right in its use. Whether it's in a team setting or a feature build that I'm leading, I really care about seamless interfaces that take the experience to a step higher.",
-    "highlights_title": "Highlights:",
-    "highlights": [
-      "Built and launched several modern UIs with Next.js performance-oriented and scalable libraries.",
-      "Developed a digital menu platform for restaurants with dynamic theming, QR code generation, and item management capabilities.",
-      "Highly passionate about neat architecture, reusable components, and pixel-pushing precision.",
-      "I usually like to catch up on football, discover current UI trends, and learn something new to keep up with this fast-paced industry."
-    ],
-    "image_alt": "About Me, Frontend Developer | React.js | Next.js | TypeScript | Tailwind CSS | Passionate About UI/UX & SEO & Performance"
+  "Footer": {
+    "home": "Home",
+    "blurb": "Frontend engineer in Giza, building bilingual products end to end. Currently at DG Menus.",
+    "available": "Currently at DG Menus",
+    "navigate": "Navigate",
+    "elsewhere": "Elsewhere",
+    "rights": "All rights reserved.",
+    "location": "Giza, EG",
+    "cairo": "Cairo",
+    "builtWith": "Next.js + GSAP",
+    "backToTop": "Top",
+    "about": "About",
+    "work": "Work",
+    "skills": "Skills",
+    "career": "Career",
+    "contact": "Contact"
+  },
+  "Seo": {
+    "title": "Mahmoud Abu-Attiya — Frontend Engineer",
+    "description": "Frontend engineer in Giza, Egypt. Next.js, TypeScript and Supabase. Bilingual EN/AR products, real RTL, performance and SEO."
   }
 }
